@@ -29,6 +29,14 @@ Start from a template. Each one is a short working lesson, so you can see every 
       <a class="ocs__btn pill" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/blob/main/_projects/lessons/lesson-builder/notebooks/2026-12-01-template-frontend-lesson.ipynb">Notebook</a>
     </div>
   </div>
+  <div class="ocs__grid-cell">
+    <h3>Game lesson</h3>
+    <p>A game runner with GameBuilder characters, and homework turned in as a link to a file on GitHub. Use it for gamified home pages and game objects.</p>
+    <div class="ocs__links">
+      <a class="ocs__btn pill accent fill" href="{{ site.baseurl }}/lesson-builder/templates/game/">Preview</a>
+      <a class="ocs__btn pill" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/blob/main/_projects/lessons/lesson-builder/notebooks/2026-12-01-template-game-lesson.ipynb">Notebook</a>
+    </div>
+  </div>
 </div>
 
 ## Make a lesson from a template
@@ -117,7 +125,7 @@ A lesson becomes an assignment when its front matter has `assignment: true`. Mer
 `assignment_submission_type` decides what students turn in:
 
 - **`code`**: students click **➕ Add to submission** on the runners they want graded (code, HTML, MCQ and reflection runners), then **Submit Code**. The runners are saved as one Gist, and the AI grader reads the Gist. The JavaScript and frontend templates use this.
-- **`link`**: students paste a link. The AI grader only reads a **GitHub file link** (`https://github.com/you/repo/blob/main/file.js`) or a **GitHub issue link**. A github.io page link is not graded, so everything graded goes in that one file. An issue link is a good way to grade planning work: students write their plan as an issue and submit its link.
+- **`link`**: students paste a link. The AI grader only reads a **GitHub file link** (`https://github.com/you/repo/blob/main/file.js`) or a **GitHub issue link**. A github.io page link is not graded. The game template uses this, so everything graded goes in that one file. An issue link is a good way to grade planning work: students write their plan as an issue and submit its link.
 
 The grader also reads the lesson page itself:
 
@@ -132,7 +140,7 @@ Plain CSS styles one page: its colors and sizes are written into that page. OCS 
 - **No styles in a lesson.** No `<style>` block, no `style="..."` attribute, no colors written as `#hex`, `rgb()`, `white` or `black`, and no new class names. The only CSS in the frontend template is the "before" code that students rewrite.
 - **New Sass goes in a shared element.** When no class does the job, add or extend an element under `_sass/open-coding/elements/`, built from the mixins in `_sass/open-coding/mixins/` and named by type (a `grid`, not a `grades-grid`), so any page can use it. That is its own PR, never part of a lesson.
 
-Learn the classes in the [SASS Reference]({{ site.baseurl }}/navigation/sass/) and the lesson [Designing SASS Utilities and Runners like Tailwind]({{ site.baseurl }}/csa/unit_03/sass-utilities-runners). The [UI Builder]({{ site.baseurl }}/ui-builder/) builds whole pages from these classes.
+Learn the classes in the [SASS Reference]({{ site.baseurl }}/navigation/sass/) and the lesson [Designing SASS Utilities and Runners like Tailwind]({{ site.baseurl }}/csa/unit_03/sass-utilities-runners). The [UI Builder]({{ site.baseurl }}/ui-builder/) builds whole pages from these classes, and [GameBuilder]({{ site.baseurl }}/gamebuilder/v2/) writes game levels like the game template's.
 
 ## Before you open a PR
 
